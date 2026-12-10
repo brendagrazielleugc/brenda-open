@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brenda Open 3.8 · Convite</title>
+<meta name="description" content="Você está convidada para o B-Day da Brenda com o torneio Brenda Open 3.8. Confirme sua presença!">
+<meta property="og:title" content="B-Day da Brenda · Brenda Open 3.8">
+<meta property="og:description" content="Sábado, 09/01, a partir das 16h. Confirme sua presença!">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rosa: #f2b8c6;
+    --rosa-claro: #fbe4ea;
+    --rosa-forte: #d9798f;
+    --salvia: #a3b49a;
+    --salvia-escura: #6f8466;
+    --creme: #fffaf7;
+    --texto: #4a4545;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Montserrat", sans-serif;
+    color: var(--texto);
+    background: var(--creme);
+    line-height: 1.55;
+  }
+  .wrap { max-width: 560px; margin: 0 auto; padding: 0 20px; }
+
+  /* ---------- Capa ---------- */
+  .capa {
+    position: relative;
+    padding: 48px 0 40px;
+    overflow: hidden;
+    text-align: center;
+  }
+  .balao {
+    position: absolute;
+    border-radius: 50%;
+    opacity: .85;
+  }
+  .b1 { width: 150px; height: 150px; background: var(--rosa); top: -40px; left: -40px; }
+  .b2 { width: 90px; height: 90px; background: var(--salvia); top: 60px; left: 50px; }
+  .b3 { width: 120px; height: 120px; background: var(--salvia); top: -30px; right: -30px; }
+  .b4 { width: 70px; height: 70px; background: var(--rosa); top: 80px; right: 60px; }
+  .b5 { width: 46px; height: 46px; background: rgba(255,255,255,.7); border: 2px solid var(--rosa); top: 20px; left: 140px; }
+
+  .arco {
+    position: relative;
+    margin: 40px auto 0;
+    width: min(340px, 86vw);
+    padding: 70px 26px 44px;
+    border-radius: 200px 200px 24px 24px;
+    background: repeating-linear-gradient(90deg, var(--rosa) 0 22px, #fff 22px 44px);
+    box-shadow: 0 18px 40px rgba(217,121,143,.25);
+  }
+  .moldura {
+    background: var(--creme);
+    border: 3px solid var(--salvia);
+    outline: 2px solid var(--salvia);
+    outline-offset: 5px;
+    border-radius: 120px 120px 18px 18px;
+    padding: 26px 16px 22px;
+  }
+  .raquetes { width: 116px; height: 100px; display: block; margin: 0 auto 4px; }
+  .festa {
+    font-size: 12px;
+    letter-spacing: .25em;
+    text-transform: uppercase;
+    color: var(--salvia-escura);
+    font-weight: 600;
+  }
+  .titulo {
+    font-family: "Playfair Display", serif;
+    font-size: 40px;
+    line-height: 1;
+    color: var(--salvia-escura);
+    margin-top: 6px;
+  }
+  .titulo .open {
+    display: block;
+    font-family: "Great Vibes", cursive;
+    font-weight: 400;
+    font-size: 46px;
+    color: var(--rosa-forte);
+    margin: -2px 0 -6px;
+  }
+  .titulo .num {
+    font-family: "Montserrat", sans-serif;
+    font-weight: 700;
+    font-size: 54px;
+    color: var(--rosa-forte);
+    letter-spacing: .02em;
+  }
+  .data-capa {
+    margin-top: 26px;
+    font-weight: 600;
+    color: var(--salvia-escura);
+    font-size: 15px;
+  }
+  .data-capa strong { color: var(--rosa-forte); }
+
+  /* ---------- Contagem ---------- */
+  .contagem {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 28px 0 8px;
+  }
+  .contagem div {
+    background: #fff;
+    border: 1.5px solid var(--rosa);
+    border-radius: 14px;
+    width: 72px;
+    padding: 10px 0 8px;
+    text-align: center;
+  }
+  .contagem b {
+    display: block;
+    font-size: 26px;
+    color: var(--rosa-forte);
+    line-height: 1.1;
+  }
+  .contagem span { font-size: 11px; text-transform: uppercase; letter-spacing: .1em; }
+  .contagem-fim { text-align: center; font-weight: 600; color: var(--rosa-forte); }
+
+  /* ---------- Seções ---------- */
+  section { padding: 30px 0; }
+  h2 {
+    font-family: "Playfair Display", serif;
+    color: var(--salvia-escura);
+    font-size: 26px;
+    text-align: center;
+    margin-bottom: 18px;
+  }
+  h2::after {
+    content: "";
+    display: block;
+    width: 46px;
+    height: 3px;
+    background: var(--rosa);
+    border-radius: 3px;
+    margin: 10px auto 0;
+  }
+  .intro { text-align: center; font-size: 16px; }
+
+  .agenda { list-style: none; }
+  .agenda li {
+    display: grid;
+    grid-template-columns: 70px 1fr;
+    gap: 14px;
+    padding: 12px 0;
+    border-bottom: 1px dashed var(--rosa);
+  }
+  .agenda li:last-child { border-bottom: none; }
+  .agenda .hora { font-weight: 700; color: var(--rosa-forte); }
+  .agenda small { display: block; color: #8a8282; font-size: 13px; }
+
+  .card {
+    background: #fff;
+    border-radius: 20px;
+    padding: 24px 22px;
+    box-shadow: 0 8px 26px rgba(111,132,102,.12);
+  }
+  .local-nome { font-weight: 700; font-size: 18px; color: var(--salvia-escura); }
+  .btn {
+    display: inline-block;
+    margin-top: 16px;
+    padding: 13px 22px;
+    border-radius: 999px;
+    border: none;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+  }
+  .btn-salvia { background: var(--salvia); color: #fff; }
+  .btn-rosa { background: var(--rosa-forte); color: #fff; width: 100%; font-size: 16px; }
+  .btn:disabled { opacity: .6; cursor: wait; }
+
+  .dress { text-align: center; }
+  .cores { display: flex; justify-content: center; gap: 28px; margin-bottom: 14px; }
+  .cor { font-weight: 600; font-size: 14px; color: var(--salvia-escura); }
+  .amostra {
+    display: block;
+    width: 62px; height: 62px;
+    margin: 0 auto 8px;
+    border-radius: 50%;
+    border: 2px solid var(--rosa);
+    box-shadow: 0 4px 12px rgba(217,121,143,.18);
+  }
+  .dicas { list-style: none; display: grid; gap: 10px; }
+  .dicas li { background: var(--rosa-claro); border-radius: 14px; padding: 12px 16px; }
+
+  /* ---------- Formulário ---------- */
+  label.campo { display: block; font-weight: 600; margin-bottom: 6px; }
+  input[type=text], textarea {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1.5px solid #e6dcdc;
+    border-radius: 12px;
+    font: inherit;
+    background: var(--creme);
+  }
+  input[type=text]:focus, textarea:focus { outline: none; border-color: var(--rosa-forte); }
+  textarea { resize: vertical; min-height: 70px; }
+  .opcoes { display: grid; gap: 10px; margin: 8px 0 18px; }
+  .opcao input { position: absolute; opacity: 0; pointer-events: none; }
+  .opcao span {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    border: 1.5px solid #e6dcdc;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: all .15s;
+    background: #fff;
+  }
+  .opcao span i { font-style: normal; font-size: 22px; }
+  .opcao span small { display: block; color: #8a8282; font-size: 12px; font-weight: 400; }
+  .opcao span b { font-weight: 600; }
+  .opcao input:checked + span { border-color: var(--rosa-forte); background: var(--rosa-claro); box-shadow: 0 0 0 2px var(--rosa) inset; }
+  .opcao input:focus-visible + span { outline: 2px solid var(--salvia-escura); outline-offset: 2px; }
+  .linha { margin-bottom: 16px; }
+  .aviso { font-size: 14px; margin-top: 12px; text-align: center; min-height: 20px; }
+  .aviso.erro { color: #b4304b; }
+
+  .obrigado { text-align: center; display: none; }
+  .obrigado .emoji { font-size: 44px; }
+  .obrigado h3 { font-family: "Playfair Display", serif; color: var(--rosa-forte); font-size: 24px; margin: 6px 0; }
+  .link-sutil { background: none; border: none; color: var(--salvia-escura); text-decoration: underline; cursor: pointer; font: inherit; margin-top: 12px; }
+
+  /* ---------- Confirmados ---------- */
+  .totais { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; text-align: center; }
+  .totais div { background: #fff; border-radius: 16px; padding: 14px 6px; box-shadow: 0 6px 18px rgba(217,121,143,.12); }
+  .totais b { display: block; font-size: 28px; color: var(--rosa-forte); }
+  .totais span { font-size: 12px; }
+  .lista { margin-top: 18px; display: none; }
+  .lista h4 { color: var(--salvia-escura); margin: 14px 0 6px; font-size: 14px; text-transform: uppercase; letter-spacing: .08em; }
+  .lista ul { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
+  .lista li { background: var(--rosa-claro); padding: 5px 12px; border-radius: 999px; font-size: 14px; }
+
+  footer { text-align: center; padding: 30px 0 50px; color: var(--salvia-escura); font-family: "Great Vibes", cursive; font-size: 30px; }
+</style>
+</head>
+<body>
+
+<header class="capa">
+  <div class="balao b1"></div><div class="balao b2"></div><div class="balao b3"></div><div class="balao b4"></div><div class="balao b5"></div>
+  <div class="arco">
+    <div class="moldura">
+      <svg class="raquetes" viewBox="-10 4 220 190" aria-hidden="true">
+        <g transform="translate(100 140) rotate(-36) translate(-50 -152)"><path fill-rule="evenodd" fill="#f2b8c6" d="M50 6 C80 6 96 30 96 58 C96 88 74 108 58 128 L42 128 C26 108 4 88 4 58 C4 30 20 6 50 6 Z M38 110 Q50 104 62 110 L50 125 Z"/><rect x="44" y="126" width="12" height="10" fill="#f2b8c6"/><rect x="41" y="134" width="18" height="60" rx="6" fill="#a3b49a"/><g stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M43 146 L57 142"/><path d="M43 156 L57 152"/><path d="M43 166 L57 162"/><path d="M43 176 L57 172"/><path d="M43 186 L57 182"/></g><g fill="#fff"><circle cx="32" cy="24" r="3.8"/><circle cx="44" cy="24" r="3.8"/><circle cx="56" cy="24" r="3.8"/><circle cx="68" cy="24" r="3.8"/><circle cx="20" cy="36" r="3.8"/><circle cx="32" cy="36" r="3.8"/><circle cx="44" cy="36" r="3.8"/><circle cx="56" cy="36" r="3.8"/><circle cx="68" cy="36" r="3.8"/><circle cx="80" cy="36" r="3.8"/><circle cx="20" cy="48" r="3.8"/><circle cx="32" cy="48" r="3.8"/><circle cx="44" cy="48" r="3.8"/><circle cx="56" cy="48" r="3.8"/><circle cx="68" cy="48" r="3.8"/><circle cx="80" cy="48" r="3.8"/><circle cx="20" cy="60" r="3.8"/><circle cx="32" cy="60" r="3.8"/><circle cx="44" cy="60" r="3.8"/><circle cx="56" cy="60" r="3.8"/><circle cx="68" cy="60" r="3.8"/><circle cx="80" cy="60" r="3.8"/><circle cx="20" cy="72" r="3.8"/><circle cx="32" cy="72" r="3.8"/><circle cx="44" cy="72" r="3.8"/><circle cx="56" cy="72" r="3.8"/><circle cx="68" cy="72" r="3.8"/><circle cx="80" cy="72" r="3.8"/><circle cx="32" cy="84" r="3.8"/><circle cx="44" cy="84" r="3.8"/><circle cx="56" cy="84" r="3.8"/><circle cx="68" cy="84" r="3.8"/></g></g>
+        <g transform="translate(100 140) rotate(36) translate(-50 -152)"><path fill-rule="evenodd" fill="#a3b49a" d="M50 6 C80 6 96 30 96 58 C96 88 74 108 58 128 L42 128 C26 108 4 88 4 58 C4 30 20 6 50 6 Z M38 110 Q50 104 62 110 L50 125 Z"/><rect x="44" y="126" width="12" height="10" fill="#a3b49a"/><rect x="41" y="134" width="18" height="60" rx="6" fill="#f2b8c6"/><g stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M43 146 L57 142"/><path d="M43 156 L57 152"/><path d="M43 166 L57 162"/><path d="M43 176 L57 172"/><path d="M43 186 L57 182"/></g><g fill="#fff"><circle cx="32" cy="24" r="3.8"/><circle cx="44" cy="24" r="3.8"/><circle cx="56" cy="24" r="3.8"/><circle cx="68" cy="24" r="3.8"/><circle cx="20" cy="36" r="3.8"/><circle cx="32" cy="36" r="3.8"/><circle cx="44" cy="36" r="3.8"/><circle cx="56" cy="36" r="3.8"/><circle cx="68" cy="36" r="3.8"/><circle cx="80" cy="36" r="3.8"/><circle cx="20" cy="48" r="3.8"/><circle cx="32" cy="48" r="3.8"/><circle cx="44" cy="48" r="3.8"/><circle cx="56" cy="48" r="3.8"/><circle cx="68" cy="48" r="3.8"/><circle cx="80" cy="48" r="3.8"/><circle cx="20" cy="60" r="3.8"/><circle cx="32" cy="60" r="3.8"/><circle cx="44" cy="60" r="3.8"/><circle cx="56" cy="60" r="3.8"/><circle cx="68" cy="60" r="3.8"/><circle cx="80" cy="60" r="3.8"/><circle cx="20" cy="72" r="3.8"/><circle cx="32" cy="72" r="3.8"/><circle cx="44" cy="72" r="3.8"/><circle cx="56" cy="72" r="3.8"/><circle cx="68" cy="72" r="3.8"/><circle cx="80" cy="72" r="3.8"/><circle cx="32" cy="84" r="3.8"/><circle cx="44" cy="84" r="3.8"/><circle cx="56" cy="84" r="3.8"/><circle cx="68" cy="84" r="3.8"/></g></g>
+      </svg>
+      <div class="festa" id="nomeFesta">B-Day da Brenda</div>
+      <h1 class="titulo"><span id="tituloPrincipal">Brenda</span><span class="open">Open</span><span class="num" id="tituloNumero">3.8</span></h1>
+    </div>
+  </div>
+  <p class="data-capa">Sábado, <strong>09 de janeiro</strong> · a partir das 16h</p>
+</header>
+
+<main class="wrap">
+
+  <div id="contagem" class="contagem" aria-live="polite">
+    <div><b id="cDias">--</b><span>dias</span></div>
+    <div><b id="cHoras">--</b><span>horas</span></div>
+    <div><b id="cMin">--</b><span>min</span></div>
+    <div><b id="cSeg">--</b><span>seg</span></div>
+  </div>
+
+  <section>
+    <h2>Você está convidada!</h2>
+    <p class="intro">Vou comemorar meus 38 anos do jeito que eu mais gosto: com areia, raquete e as minhas amigas! Vai ter torneio de beach tennis, aulão de vôlei para quem quiser se aventurar e muita comemoração só entre nós. Conto com você!</p>
+  </section>
+
+  <section>
+    <h2>Programação</h2>
+    <ul class="agenda">
+      <li><span class="hora">15h30</span><span>Chegada e entrega dos kits<small>Cada convidada ganha o seu kit 🎁 · jogadoras já aquecem</small></span></li>
+      <li><span class="hora">16h00</span><span>Começa a festa<small>Torneio de beach tennis na quadra 1 e aulão de vôlei na quadra 2</small></span></li>
+      <li><span class="hora">18h30</span><span>Semifinais<small>Hora de torcer!</small></span></li>
+      <li><span class="hora">19h00</span><span>Grande final</span></li>
+      <li><span class="hora">19h30</span><span>Premiação e parabéns<small>Fotos, bolo e muita alegria</small></span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Local</h2>
+    <div class="card" style="text-align:center">
+      <div class="local-nome" id="localNome"></div>
+      <div id="localEndereco"></div>
+      <a class="btn btn-salvia" id="btnMapa" target="_blank" rel="noopener">Abrir no mapa</a>
+    </div>
+  </section>
+
+  <section>
+    <h2>Dress code</h2>
+    <div class="card dress">
+      <div class="cores">
+        <div class="cor"><span class="amostra" style="background:#f8d7df"></span>Rosa claro</div>
+        <div class="cor"><span class="amostra" style="background:#ffffff"></span>Branco</div>
+      </div>
+      <p><strong>Quem vai jogar ou participar do aulão:</strong> venha de rosa claro ou branco, com roupa de praia ou esportiva.</p>
+      <p style="margin-top:10px"><strong>Demais convidadas:</strong> se quiserem entrar no clima, as cores da festa são rosa claro e branco 💕</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Para levar</h2>
+    <ul class="dicas">
+      <li>☀️ Boné ou viseira e óculos de sol (protetor solar vai ter lá para todas!)</li>
+      <li>👙 Roupa leve ou de praia</li>
+      <li>🚿 A arena tem chuveiro à disposição, caso queira tomar um banho depois do jogo</li>
+      <li>💧 Garrafinha de água (vai estar calor!)</li>
+      <li>🎾 Meninas do torneio: raquete e muita disposição</li>
+    </ul>
+  </section>
+
+  <section id="confirmar">
+    <h2>Confirme sua presença</h2>
+    <div class="card">
+      <form id="form" novalidate>
+        <div class="linha">
+          <label class="campo" for="nome">Seu nome</label>
+          <input type="text" id="nome" name="nome" maxlength="60" autocomplete="name" placeholder="Como você quer aparecer na lista">
+        </div>
+
+        <div class="campo">Como você vai participar?</div>
+        <div class="opcoes" role="radiogroup">
+          <label class="opcao"><input type="radio" name="opcao" value="torneio"><span><i>🎾</i><b>Vou jogar o torneio<small>Para as jogadoras do torneio · chegada às 15h30</small></b></span></label>
+          <label class="opcao"><input type="radio" name="opcao" value="aulao"><span><i>🏐</i><b>Vou participar do aulão de vôlei<small>Das 16h às 17h15 · não precisa saber jogar</small></b></span></label>
+          <label class="opcao"><input type="radio" name="opcao" value="festa"><span><i>🥂</i><b>Vou só curtir a festa<small>Torcida, comidinhas e parabéns</small></b></span></label>
+          <label class="opcao"><input type="radio" name="opcao" value="nao"><span><i>💌</i><b>Não vou poder ir<small>Mas mando um beijo!</small></b></span></label>
+        </div>
+
+        <div class="linha">
+          <label class="campo" for="mensagem">Recado para a Brenda <span style="font-weight:400;color:#8a8282">(opcional)</span></label>
+          <textarea id="mensagem" name="mensagem" maxlength="300"></textarea>
+        </div>
+
+        <button class="btn btn-rosa" type="submit" id="btnEnviar">Confirmar</button>
+        <p class="aviso" id="aviso" role="status"></p>
+      </form>
+
+      <div class="obrigado" id="obrigado">
+        <div class="emoji" id="obrigadoEmoji">🎉</div>
+        <h3 id="obrigadoTitulo">Presença confirmada!</h3>
+        <p id="obrigadoTexto"></p>
+        <button class="link-sutil" id="btnOutra" type="button">Confirmar outra pessoa</button>
+      </div>
+    </div>
+  </section>
+
+
+</main>
+
+<footer>com carinho, Brenda</footer>
+
+<script type="module">
+  /* ============================================================
+     CONFIGURAÇÕES: edite só esta parte
+     ============================================================ */
+  const CONFIG = {
+    nomeFesta: "B-Day da Brenda",
+    tituloPrincipal: "Brenda",
+    tituloNumero: "3.8",
+    arenaNome: "Arena Team Carneiro",
+    arenaEndereco: "Serrinha",
+    // Link do Google Maps da arena (abra o local no Maps, toque em Compartilhar e copie o link)
+    mapaLink: "https://www.google.com/maps/place/arena+team+carneiro+serrinha/data=!4m2!3m1!1s0x7138d154ce27dd3:0xfe6be33af4f594cb",
+    // Data e hora de início (horário de Brasília)
+    inicio: "2027-01-09T16:00:00-03:00",
+    // Cole aqui a configuração do seu projeto Firebase (veja o LEIA-ME)
+    firebase: {
+      apiKey: "AIzaSyCaHlr705SWuyypaNSWsfHasbgZKORRpjU",
+      authDomain: "brenda-open.firebaseapp.com",
+      projectId: "brenda-open",
+      storageBucket: "brenda-open.firebasestorage.app",
+      messagingSenderId: "468147032806",
+      appId: "1:468147032806:web:e582eeead634ecae49a127"
+    }
+  };
+  /* ============================================================ */
+
+  const $ = (id) => document.getElementById(id);
+
+  // Textos da página
+  $("nomeFesta").textContent = CONFIG.nomeFesta;
+  $("tituloPrincipal").textContent = CONFIG.tituloPrincipal;
+  $("tituloNumero").textContent = CONFIG.tituloNumero;
+  $("localNome").textContent = CONFIG.arenaNome;
+  $("localEndereco").textContent = CONFIG.arenaEndereco;
+  if (/^https:\/\//.test(CONFIG.mapaLink)) $("btnMapa").href = CONFIG.mapaLink;
+
+  // Contagem regressiva
+  const alvo = new Date(CONFIG.inicio).getTime();
+  function atualizarContagem() {
+    const diff = alvo - Date.now();
+    if (diff <= 0) {
+      $("contagem").outerHTML = '<p class="contagem-fim">É hoje! 🎾🎉</p>';
+      clearInterval(timer);
+      return;
+    }
+    const d = Math.floor(diff / 86400000);
+    const h = Math.floor(diff / 3600000) % 24;
+    const m = Math.floor(diff / 60000) % 60;
+    const s = Math.floor(diff / 1000) % 60;
+    $("cDias").textContent = d;
+    $("cHoras").textContent = String(h).padStart(2, "0");
+    $("cMin").textContent = String(m).padStart(2, "0");
+    $("cSeg").textContent = String(s).padStart(2, "0");
+  }
+  const timer = setInterval(atualizarContagem, 1000);
+  atualizarContagem();
+
+  // Mensagens de agradecimento por opção
+  const RESPOSTAS = {
+    torneio: { emoji: "🎾", titulo: "Te vejo na quadra!", texto: "Chegue às 15h30 para pegar seu kit e aquecer." },
+    aulao:   { emoji: "🏐", titulo: "Aulão confirmado!", texto: "Começa às 16h. Vem com roupa leve e muita vontade de rir." },
+    festa:   { emoji: "🥂", titulo: "Presença confirmada!", texto: "Te espero a partir das 16h para torcer e comemorar comigo." },
+    nao:     { emoji: "💌", titulo: "Que pena!", texto: "Obrigada por avisar. Vou sentir sua falta!" }
+  };
+
+  // Firebase
+  const configurado = CONFIG.firebase.apiKey && CONFIG.firebase.projectId;
+  let db = null, fs = null;
+
+  if (configurado) {
+    try {
+      const app = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js");
+      fs = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js");
+      db = fs.getFirestore(app.initializeApp(CONFIG.firebase));
+    } catch (e) {
+      console.error(e);
+    }
+  }
+
+  // Envio do formulário
+  $("form").addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    const nome = $("nome").value.trim();
+    const opcaoEl = document.querySelector('input[name="opcao"]:checked');
+    const mensagem = $("mensagem").value.trim();
+    const aviso = $("aviso");
+    aviso.className = "aviso";
+
+    if (nome.length < 2) { aviso.textContent = "Escreva seu nome, por favor."; aviso.classList.add("erro"); return; }
+    if (!opcaoEl) { aviso.textContent = "Escolha como você vai participar."; aviso.classList.add("erro"); return; }
+
+    if (!db) {
+      aviso.textContent = "A confirmação ainda não está ativa. Avise a Brenda pelo WhatsApp!";
+      aviso.classList.add("erro");
+      return;
+    }
+
+    const btn = $("btnEnviar");
+    btn.disabled = true;
+    btn.textContent = "Enviando...";
+    try {
+      await fs.addDoc(fs.collection(db, "confirmacoes"), {
+        nome,
+        opcao: opcaoEl.value,
+        mensagem,
+        criadoEm: fs.serverTimestamp()
+      });
+      mostrarObrigado(opcaoEl.value);
+    } catch (e) {
+      console.error(e);
+      aviso.textContent = "Não consegui enviar agora. Tente de novo em instantes.";
+      aviso.classList.add("erro");
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "Confirmar";
+    }
+  });
+
+  function mostrarObrigado(opcao) {
+    const r = RESPOSTAS[opcao];
+    $("obrigadoEmoji").textContent = r.emoji;
+    $("obrigadoTitulo").textContent = r.titulo;
+    $("obrigadoTexto").textContent = r.texto;
+    $("form").style.display = "none";
+    $("obrigado").style.display = "block";
+  }
+
+  $("btnOutra").addEventListener("click", () => {
+    $("form").reset();
+    $("aviso").textContent = "";
+    $("obrigado").style.display = "none";
+    $("form").style.display = "block";
+    $("nome").focus();
+  });
+
+</script>
+</body>
+</html>
