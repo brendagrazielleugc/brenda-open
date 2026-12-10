@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Confirmações · Brenda Open 3.8</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rosa: #f2b8c6;
+    --rosa-claro: #fbe4ea;
+    --rosa-forte: #c9607a;
+    --salvia: #a3b49a;
+    --salvia-escura: #5f7357;
+    --creme: #fffaf7;
+    --texto: #4a4545;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Montserrat", sans-serif; color: var(--texto); background: var(--creme); line-height: 1.5; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 32px 20px 60px; }
+  header { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 28px; }
+  h1 { font-family: "Playfair Display", serif; color: var(--salvia-escura); font-size: 30px; }
+  h1 small { display: block; font-family: "Montserrat", sans-serif; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--rosa-forte); font-weight: 600; }
+  .btn { padding: 11px 18px; border-radius: 999px; border: none; font: inherit; font-weight: 600; cursor: pointer; }
+  .btn-rosa { background: var(--rosa-forte); color: #fff; }
+  .btn-salvia { background: var(--salvia-escura); color: #fff; }
+  .btn-claro { background: #fff; color: var(--salvia-escura); border: 1.5px solid var(--salvia); }
+  .acoes { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .quem { font-size: 13px; color: #6b6464; }
+
+  .card { background: #fff; border-radius: 20px; padding: 28px; box-shadow: 0 8px 26px rgba(95,115,87,.1); }
+  .centro { text-align: center; max-width: 440px; margin: 60px auto; }
+  .centro p { margin: 10px 0 20px; }
+  .erro { color: #b4304b; margin-top: 12px; font-size: 14px; }
+
+  .totais { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; margin-bottom: 28px; }
+  .total { background: #fff; border-radius: 18px; padding: 18px; box-shadow: 0 6px 18px rgba(201,96,122,.1); }
+  .total b { display: block; font-size: 34px; color: var(--rosa-forte); line-height: 1.1; }
+  .total span { font-size: 13px; font-weight: 600; }
+  .total.geral { background: var(--salvia-escura); color: #fff; }
+  .total.geral b { color: #fff; }
+
+  .grupo { margin-bottom: 26px; }
+  .grupo h2 { font-size: 16px; color: var(--salvia-escura); margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+  .grupo h2 em { font-style: normal; background: var(--rosa-claro); color: var(--rosa-forte); border-radius: 999px; padding: 1px 10px; font-size: 13px; }
+  .tabela { overflow-x: auto; background: #fff; border-radius: 16px; box-shadow: 0 6px 18px rgba(95,115,87,.08); }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 12px 16px; border-bottom: 1px solid #f1e7e7; vertical-align: top; }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: #8a8282; font-weight: 600; }
+  tr:last-child td { border-bottom: none; }
+  td.nome { font-weight: 600; white-space: nowrap; }
+  td.data { white-space: nowrap; color: #8a8282; font-size: 13px; }
+  .vazio { color: #8a8282; font-size: 14px; padding: 14px 16px; }
+  .obs { font-size: 13px; color: #8a8282; margin-top: 30px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1><small>B-Day da Brenda · 09/01</small>Confirmações</h1>
+    <div class="acoes" id="barra" hidden>
+      <span class="quem" id="quem"></span>
+      <button class="btn btn-salvia" id="btnBaixar" type="button">Baixar planilha</button>
+      <button class="btn btn-claro" id="btnSair" type="button">Sair</button>
+    </div>
+  </header>
+
+  <div class="card centro" id="telaLogin">
+    <h2 style="font-family:'Playfair Display',serif;color:var(--salvia-escura)">Área da Brenda</h2>
+    <p>Entre com sua conta Google para ver quem confirmou presença.</p>
+    <button class="btn btn-rosa" id="btnEntrar" type="button">Entrar com Google</button>
+    <p class="erro" id="erroLogin" role="alert"></p>
+  </div>
+
+  <main id="painel" hidden>
+    <div class="totais">
+      <div class="total geral"><b id="tGeral">0</b><span>vão à festa</span></div>
+      <div class="total"><b id="tTorneio">0</b><span>no torneio</span></div>
+      <div class="total"><b id="tAulao">0</b><span>no aulão de vôlei</span></div>
+      <div class="total"><b id="tFesta">0</b><span>só na festa</span></div>
+      <div class="total"><b id="tNao">0</b><span>não vão</span></div>
+    </div>
+    <div id="grupos"></div>
+    <p class="obs">Se a mesma pessoa confirmou mais de uma vez com o mesmo nome, aparece só a última resposta. A lista atualiza sozinha quando chega uma confirmação nova.</p>
+  </main>
+
+</div>
+
+<script type="module">
+  const ADMIN_EMAIL = "brenda.grazielle@gmail.com";
+  const firebaseConfig = {
+    apiKey: "AIzaSyCaHlr705SWuyypaNSWsfHasbgZKORRpjU",
+    authDomain: "brenda-open.firebaseapp.com",
+    projectId: "brenda-open",
+    storageBucket: "brenda-open.firebasestorage.app",
+    messagingSenderId: "468147032806",
+    appId: "1:468147032806:web:e582eeead634ecae49a127"
+  };
+
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+  import { getFirestore, collection, query, orderBy, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+  const $ = (id) => document.getElementById(id);
+
+  const GRUPOS = [
+    { chave: "torneio", titulo: "Torneio de beach tennis" },
+    { chave: "aulao", titulo: "Aulão de vôlei" },
+    { chave: "festa", titulo: "Só a festa" },
+    { chave: "nao", titulo: "Não vão" }
+  ];
+  const NOME_OPCAO = { torneio: "Torneio", aulao: "Aulão de vôlei", festa: "Só a festa", nao: "Não vai" };
+
+  let pararDeOuvir = null;
+  let atuais = [];
+
+  $("btnEntrar").addEventListener("click", async () => {
+    $("erroLogin").textContent = "";
+    try {
+      await signInWithPopup(auth, new GoogleAuthProvider());
+    } catch (e) {
+      console.error(e);
+      $("erroLogin").textContent = e.code === "auth/unauthorized-domain"
+        ? "Este endereço ainda não está autorizado no Firebase (Authentication > Configurações > Domínios autorizados)."
+        : "Não foi possível entrar. Tente de novo.";
+    }
+  });
+
+  $("btnSair").addEventListener("click", () => signOut(auth));
+
+  onAuthStateChanged(auth, (user) => {
+    if (pararDeOuvir) { pararDeOuvir(); pararDeOuvir = null; }
+
+    if (!user) {
+      $("telaLogin").hidden = false;
+      $("painel").hidden = true;
+      $("barra").hidden = true;
+      return;
+    }
+    if ((user.email || "").toLowerCase() !== ADMIN_EMAIL) {
+      $("erroLogin").textContent = "Esta conta não tem acesso às confirmações.";
+      signOut(auth);
+      return;
+    }
+
+    $("telaLogin").hidden = true;
+    $("painel").hidden = false;
+    $("barra").hidden = false;
+    $("quem").textContent = user.email;
+
+    const q = query(collection(db, "confirmacoes"), orderBy("criadoEm", "asc"));
+    pararDeOuvir = onSnapshot(q, (snap) => {
+      const porNome = new Map();
+      snap.forEach((doc) => {
+        const d = doc.data();
+        if (typeof d.nome !== "string") return;
+        porNome.set(d.nome.trim().toLowerCase(), {
+          nome: d.nome.trim(),
+          opcao: d.opcao,
+          mensagem: typeof d.mensagem === "string" ? d.mensagem : "",
+          data: d.criadoEm && d.criadoEm.toDate ? d.criadoEm.toDate() : null
+        });
+      });
+      atuais = [...porNome.values()].sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR"));
+      desenhar();
+    }, (e) => {
+      console.error(e);
+      $("grupos").replaceChildren();
+      const p = document.createElement("p");
+      p.className = "erro";
+      p.textContent = "Não consegui ler as confirmações. Confira se as regras do Firestore liberam a leitura para o seu e-mail.";
+      $("grupos").appendChild(p);
+    });
+  });
+
+  function formatarData(d) {
+    if (!d) return "";
+    return d.toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+  }
+
+  function desenhar() {
+    const conta = (k) => atuais.filter((r) => r.opcao === k).length;
+    $("tTorneio").textContent = conta("torneio");
+    $("tAulao").textContent = conta("aulao");
+    $("tFesta").textContent = conta("festa");
+    $("tNao").textContent = conta("nao");
+    $("tGeral").textContent = conta("torneio") + conta("aulao") + conta("festa");
+
+    const area = $("grupos");
+    area.replaceChildren();
+    for (const g of GRUPOS) {
+      const linhas = atuais.filter((r) => r.opcao === g.chave);
+      const bloco = document.createElement("section");
+      bloco.className = "grupo";
+      const h2 = document.createElement("h2");
+      h2.textContent = g.titulo + " ";
+      const em = document.createElement("em");
+      em.textContent = linhas.length;
+      h2.appendChild(em);
+      bloco.appendChild(h2);
+
+      const caixa = document.createElement("div");
+      caixa.className = "tabela";
+      if (!linhas.length) {
+        const p = document.createElement("p");
+        p.className = "vazio";
+        p.textContent = "Ninguém por aqui ainda.";
+        caixa.appendChild(p);
+      } else {
+        const t = document.createElement("table");
+        t.innerHTML = "<thead><tr><th>Nome</th><th>Recado</th><th>Confirmou em</th></tr></thead>";
+        const tb = document.createElement("tbody");
+        for (const r of linhas) {
+          const tr = document.createElement("tr");
+          const c1 = document.createElement("td"); c1.className = "nome"; c1.textContent = r.nome;
+          const c2 = document.createElement("td"); c2.textContent = r.mensagem;
+          const c3 = document.createElement("td"); c3.className = "data"; c3.textContent = formatarData(r.data);
+          tr.append(c1, c2, c3);
+          tb.appendChild(tr);
+        }
+        t.appendChild(tb);
+        caixa.appendChild(t);
+      }
+      bloco.appendChild(caixa);
+      area.appendChild(bloco);
+    }
+  }
+
+  $("btnBaixar").addEventListener("click", () => {
+    const esc = (v) => {
+      let s = String(v ?? "");
+      if (/^[=+\-@]/.test(s)) s = "'" + s;
+      return '"' + s.replace(/"/g, '""') + '"';
+    };
+    const linhas = [["Nome", "Opção", "Recado", "Confirmou em"].map(esc).join(";")];
+    for (const g of GRUPOS) {
+      for (const r of atuais.filter((x) => x.opcao === g.chave)) {
+        linhas.push([r.nome, NOME_OPCAO[r.opcao] || r.opcao, r.mensagem, formatarData(r.data)].map(esc).join(";"));
+      }
+    }
+    const blob = new Blob(["﻿" + linhas.join("\r\n")], { type: "text/csv;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "confirmacoes-brenda-open.csv";
+    a.click();
+    URL.revokeObjectURL(a.href);
+  });
+</script>
+</body>
+</html>
